@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hamburgueria Template</title>
+    <link rel="icon" href="./assets/burguer-logo.png">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <button type="button" id="menu-btn">
+            <img src="./assets/menu-icon.png" alt="Menu">
+            CARDÁPIO
+        </button>
+
+        <button type="button" id="discounts-btn">
+            <img src="./assets/discount-icon.png" alt="Descontos">
+            DESCONTOS
+        </button>
+
+        <button type="button" id="cart-btn">
+            <img src="./assets/cart-icon.png" alt="Carrinho">
+            CARRINHO
+        </button>
+
+        <button type="button" id="filters-btn">
+            <img src="./assets/filter-icon.png" alt="Filtros">
+            FILTROS
+        </button>
+    </header>
+
+    <main>
+        <div id="title-box">
+            <h1>P L A C E H O L D E R</h1>
+            <h2>H A M B U R G U E R I A</h2>
+        </div>
+    </main>
+
+    <section id="menu">
+        <ul>
+        </ul>
+    </section>
+
+    <section id="discounts-container" aria-hidden="true">
+        <div id="discounts-content">
+            <form id="discounts-form" onsubmit="return false;">
+                <fieldset>
+                    <legend>OPÇÕES DE DESCONTO</legend>
+
+                    <label class="discount-option">
+                        <input type="radio" name="discount" value="10">
+                        10% OFF
+                    </label>
+
+                    <label class="discount-option">
+                        <input type="radio" name="discount" value="25">
+                        25% OFF
+                    </label>
+
+                    <label class="discount-option">
+                        <input type="radio" name="discount" value="50">
+                        50% OFF
+                    </label>
+                </fieldset>
+
+                <div class="discount-actions">
+                    <button type="button" id="apply-discount">APLICAR</button>
+                    <button type="button" id="clear-discount">LIMPAR DESCONTOS</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section id="cart-container" aria-hidden="true">
+        <div id="cart-content">
+            <h2>LISTA DE PRODUTOS</h2>
+            <div id="cart-products">
+            </div>
+            <p id="cart-total">Total: R$0,00</p>
+            <button id="checkout-btn">FINALIZAR COMPRA</button>
+        </div>
+    </section>
+
+    <section id="filters-container" class="overlay" aria-hidden="true">
+        <div id="filters-content" class="content-box">
+            <h2>OPÇÕES DE FILTRO</h2>
+
+            <div class="filter-group">
+                <h3>POR FAIXA DE PREÇO</h3>
+                <input type="range" id="filter-price" min="0" max="55" value="55" step="1">
+                <p id="filter-price-value">Até R$55,00</p>
+            </div>
+
+            <div class="filter-group">
+                <h3>POR DIETA</h3>
+                <label><input type="radio" name="diet" value="vegano"> Vegano</label>
+                <label><input type="radio" name="diet" value="carnívoro"> Carnívoro</label>
+                <label><input type="radio" name="diet" value="onívoro"> Onívoro</label>
+            </div>
+
+            <div class="filter-buttons">
+                <button id="apply-filter" class="apply-btn">Aplicar</button>
+                <button id="clear-filter" class="clear-btn">Limpar</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
